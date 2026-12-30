@@ -214,6 +214,48 @@ def gen_audio():
     write("click", mix(sweep(780, 560, 0.045, 0.42, atk=0.002), white_snap(0.01, 0.25, 2400, 1400), reverb=0.14))
     write("wheee", mix(sweep(290, 840, 0.24, 0.32, vib=(14, 16), atk=0.01), reverb=0.25))
     write("deny", mix(sweep(240, 180, 0.09, 0.32), sweep(190, 150, 0.1, 0.26, delay=0.09), reverb=0.12))
+    write("crack", mix(
+        white_snap(0.022, 0.9, 2800, 1900, delay=0.0, atk=0.001),
+        sweep(1050, 340, 0.024, 0.42, "triangle", delay=0.0, atk=0.001),
+        white_snap(0.022, 0.78, 3480, 2320, delay=0.015, atk=0.001),
+        sweep(1310, 410, 0.024, 0.34, "triangle", delay=0.015, atk=0.001),
+        white_snap(0.022, 0.62, 4160, 2740, delay=0.036, atk=0.001),
+        white_snap(0.02, 0.48, 4840, 3160, delay=0.062, atk=0.001),
+        pink_noise(0.05, 0.45, 1450, 820, delay=0.01, band=True, atk=0.002),
+        reverb=0.16
+    ))
+    write("shatter", mix(
+        *[t for i, d in enumerate([0.0, 0.012, 0.028, 0.048, 0.072, 0.102, 0.135]) for t in (
+            white_snap(0.026, max(0.3, 0.85 - i * 0.08), 3200 + i * 420, 1800, delay=d, atk=0.001),
+            sweep(1400 + i * 280, 620 + i * 90, 0.035, 0.24, delay=d, atk=0.001)
+        )],
+        pink_noise(0.095, 0.48, 1600, 720, delay=0.008, band=True, atk=0.002),
+        sweep(1760, 2240, 0.14, 0.18, delay=0.05, atk=0.005),
+        reverb=0.24
+    ))
+    write("glaze", mix(
+        pink_noise(0.36, 0.38, 420, 1380, band=True, atk=0.06),
+        sweep(290, 520, 0.26, 0.24, vib=(10, 14), delay=0.04, atk=0.04),
+        sweep(1319, 1397, 0.28, 0.32, delay=0.34, atk=0.004),
+        sweep(1976, 0, 0.22, 0.15, delay=0.37, atk=0.004),
+        reverb=0.32
+    ))
+    write("chomp", mix(
+        pink_noise(0.035, 0.55, 2100, 1100, band=True, atk=0.002),
+        sweep(330, 590, 0.08, 0.52, atk=0.004),
+        sweep(540, 860, 0.09, 0.42, delay=0.075, atk=0.004),
+        reverb=0.18
+    ))
+    write("giggle", mix(
+        *[sweep(f, f * 1.18, 0.075, 0.36, vib=(14, 14), delay=i * 0.065, atk=0.006) for i, f in enumerate([560, 740, 930])],
+        reverb=0.24
+    ))
+    write("crit", mix(
+        sweep(180, 58, 0.15, 0.72, atk=0.002),
+        white_snap(0.024, 0.85, 2600, 1400, atk=0.001),
+        *[sweep(f, f * 1.04, 0.22, 0.28 - i * 0.03, delay=i * 0.022, atk=0.002) for i, f in enumerate([880, 1175, 1568, 2093])],
+        reverb=0.34
+    ))
 
 
 if __name__ == "__main__":
