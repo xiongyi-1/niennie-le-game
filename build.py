@@ -137,6 +137,11 @@ def gen_audio():
         sweep(520, 700, 0.045, 0.12, delay=0.03),
         reverb=0.14
     ))
+    write("knead", mix(
+        pink_noise(0.14, 0.62, 720, 260, band=True, atk=0.018),
+        sweep(175, 110, 0.12, 0.25, atk=0.016),
+        reverb=0.14
+    ))
     write("stretch", mix(
         sweep(240, 430, 0.12, 0.22, vib=(14, 10), atk=0.015),
         pink_noise(0.1, 0.35, 1100, 1650, band=True, atk=0.01),

@@ -22,7 +22,7 @@ try {
 const safeBottom = sys.safeArea ? Math.max(0, H - sys.safeArea.bottom) : 0;
 
 // ---- 音效：优先 WebAudio 实时合成；不支持时回落到 audio/*.wav 采样 ----
-const SAMPLE_NAMES = ['squish', 'stretch', 'boing', 'pop', 'kissPop', 'plop', 'squelch', 'slimePop', 'muyu', 'bell', 'meow', 'chime', 'fanfare', 'click', 'wheee', 'deny'];
+const SAMPLE_NAMES = ['squish', 'knead', 'stretch', 'boing', 'pop', 'kissPop', 'plop', 'squelch', 'slimePop', 'muyu', 'bell', 'meow', 'chime', 'fanfare', 'click', 'wheee', 'deny'];
 const pools = {};
 function getPool(name) {
   if (!pools[name]) {
