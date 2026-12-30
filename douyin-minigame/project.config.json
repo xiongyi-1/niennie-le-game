@@ -1,0 +1,10 @@
+{
+  "appid": "testappid",
+  "projectname": "niennie-le",
+  "compileType": "game",
+  "setting": {
+    "es6": true,
+    "urlCheck": false,
+    "minified": true
+  }
+}
